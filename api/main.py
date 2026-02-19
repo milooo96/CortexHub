@@ -30,6 +30,9 @@ from api.routers import (
     auth as auth_router,
 )
 from api.routers import (
+    brain as brain_router,
+)
+from api.routers import (
     graph as graph_router,
 )
 from api.routers import (
@@ -46,9 +49,6 @@ from api.routers import (
 )
 from api.routers import (
     usage as usage_router,
-)
-from api.routers import (
-    brain as brain_router,
 )
 from api.services.conflict import ConflictService
 from api.services.embedding import EmbeddingService

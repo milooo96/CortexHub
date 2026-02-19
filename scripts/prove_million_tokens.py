@@ -81,7 +81,7 @@ def main() -> None:
     )
 
     # --- Step 2: Generate proof report ---
-    print(f"\n[2/2] Generating proof report …")
+    print("\n[2/2] Generating proof report …")
     proof_body: dict = {"target_tokens": args.target}
     if args.project_id:
         proof_body["project_id"] = args.project_id

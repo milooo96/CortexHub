@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import os
+import time
 
 import pytest
 
@@ -21,9 +22,27 @@ def e2e_api_key() -> str:
 
 
 @pytest.fixture
-def require_e2e(e2e_enabled):
+def require_e2e(e2e_enabled, e2e_base_url):
     if not e2e_enabled:
         pytest.skip("E2E suite disabled. Set RUN_E2E=1 to enable.")
+
+    import httpx
+
+    deadline = time.time() + 120
+    last_error = "API did not respond"
+
+    with httpx.Client(base_url=e2e_base_url, timeout=3.0) as client:
+        while time.time() < deadline:
+            try:
+                response = client.get("/v1/ready")
+                if response.status_code == 200:
+                    return
+                last_error = f"status={response.status_code} body={response.text[:200]}"
+            except Exception as exc:  # noqa: BLE001
+                last_error = str(exc)
+            time.sleep(2)
+
+    pytest.fail(f"E2E API was not ready at {e2e_base_url} within 120s ({last_error})")
 
 
 @pytest.fixture
