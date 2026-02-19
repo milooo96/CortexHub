@@ -17,6 +17,7 @@ Design decisions:
 
 from __future__ import annotations
 
+import json
 import re
 from typing import TYPE_CHECKING, Any, Optional
 
@@ -181,6 +182,7 @@ class GraphStoreService:
                 name = entity.get("name", entity_id)
                 entity_type = entity.get("entity_type", "Entity")
                 metadata = entity.get("metadata", {})
+                metadata_json = json.dumps(metadata or {})
 
                 # Validate entity_type to prevent label injection.
                 if entity_type not in _ALLOWED_NODE_TYPES:
@@ -191,7 +193,7 @@ class GraphStoreService:
                     "ON CREATE SET "
                     "  e.name = $name, "
                     "  e.namespace_id = $namespace_id, "
-                    "  e.metadata = $metadata, "
+                    "  e.metadata_json = $metadata_json, "
                     "  e._created = true "
                     "ON MATCH SET e._created = false "
                     "RETURN e._created AS was_created"
@@ -201,7 +203,7 @@ class GraphStoreService:
                     entity_id=entity_id,
                     name=name,
                     namespace_id=namespace_id,
-                    metadata=metadata,
+                    metadata_json=metadata_json,
                 )
                 record = await result.single()
                 if record and record["was_created"]:

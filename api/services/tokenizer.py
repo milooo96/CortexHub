@@ -94,13 +94,13 @@ class TokenizerService:
             # Fallback: character-based splitting (1 token ≈ 4 chars)
             char_size = chunk_tokens * 4
             char_overlap = overlap_tokens * 4
-            chunks: list[str] = []
+            char_chunks: list[str] = []
             start = 0
             while start < len(text):
                 end = start + char_size
-                chunks.append(text[start:end])
+                char_chunks.append(text[start:end])
                 start += char_size - char_overlap
-            return chunks
+            return char_chunks
 
         try:
             tokens = enc.encode(text, disallowed_special=())

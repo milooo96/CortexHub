@@ -4,7 +4,7 @@ pytest.importorskip("httpx")
 
 
 @pytest.mark.asyncio
-async def test_graph_traversal(require_e2e, e2e_base_url, e2e_api_key):
+async def test_graph_traversal(require_e2e, e2e_base_url, e2e_api_key, e2e_project_id):
     import httpx
 
     headers = {"Authorization": f"Bearer {e2e_api_key}"} if e2e_api_key else {}
@@ -14,7 +14,7 @@ async def test_graph_traversal(require_e2e, e2e_base_url, e2e_api_key):
             headers=headers,
             json={
                 "agent_id": "e2e-agent",
-                "project_id": "e2e-project",
+                "project_id": e2e_project_id,
                 "entities": [{"entity_id": "e2e-node", "name": "Node", "entity_type": "Concept"}],
                 "relations": [],
             },

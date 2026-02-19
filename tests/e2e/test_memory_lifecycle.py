@@ -4,7 +4,7 @@ pytest.importorskip("httpx")
 
 
 @pytest.mark.asyncio
-async def test_memory_lifecycle(require_e2e, e2e_base_url, e2e_api_key):
+async def test_memory_lifecycle(require_e2e, e2e_base_url, e2e_api_key, e2e_project_id):
     import httpx
 
     headers = {"Authorization": f"Bearer {e2e_api_key}"} if e2e_api_key else {}
@@ -12,7 +12,7 @@ async def test_memory_lifecycle(require_e2e, e2e_base_url, e2e_api_key):
         store = await client.post(
             "/v1/memory/store",
             headers=headers,
-            json={"text": "e2e lifecycle", "agent_id": "e2e-agent", "project_id": "e2e-project"},
+            json={"text": "e2e lifecycle", "agent_id": "e2e-agent", "project_id": e2e_project_id},
         )
         assert store.status_code == 201
         memory_id = store.json()["memory_id"]
@@ -20,7 +20,12 @@ async def test_memory_lifecycle(require_e2e, e2e_base_url, e2e_api_key):
         query = await client.post(
             "/v1/memory/query",
             headers=headers,
-            json={"query": "lifecycle", "agent_id": "e2e-agent", "project_id": "e2e-project", "top_k": 5},
+            json={
+                "query": "lifecycle",
+                "agent_id": "e2e-agent",
+                "project_id": e2e_project_id,
+                "top_k": 5,
+            },
         )
         assert query.status_code == 200
 
