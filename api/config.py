@@ -38,6 +38,7 @@ class Settings(BaseSettings):
 
     EMBEDDING_PROVIDER: str = "fastembed"
     FASTEMBED_MODEL: str = "BAAI/bge-small-en-v1.5"
+    FASTEMBED_CACHE_DIR: str = ".fastembed_cache"
     OPENAI_API_KEY: Optional[str] = None
     OPENAI_EMBEDDING_MODEL: str = "text-embedding-3-small"
 
@@ -133,12 +134,13 @@ def _read_secret(secret_key: str, backend: str) -> str:
             raise RuntimeError("VAULT_ADDR and VAULT_TOKEN are required for vault backend.")
 
         try:
-            import requests
+            import httpx
         except ImportError as exc:
-            raise RuntimeError("requests is required for vault secrets backend.") from exc
+            raise RuntimeError("httpx is required for vault secrets backend.") from exc
 
         url = f"{vault_addr.rstrip('/')}/v1/{secret_key.lstrip('/')}"
-        response = requests.get(url, headers={"X-Vault-Token": vault_token}, timeout=10)
+        with httpx.Client(timeout=10) as client:
+            response = client.get(url, headers={"X-Vault-Token": vault_token})
         response.raise_for_status()
         payload = response.json().get("data", {})
         if "data" in payload and isinstance(payload["data"], dict):

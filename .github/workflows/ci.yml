@@ -37,6 +37,7 @@ jobs:
       POSTGRES_URL: postgresql+asyncpg://cortex:cortex@localhost:5432/cortexhub
       DEV_MODE: "false"
       AUTO_CREATE_SCHEMA: "false"
+      FASTEMBED_CACHE_DIR: /tmp/.fastembed_cache
 
     steps:
       - uses: actions/checkout@v4
@@ -115,6 +116,7 @@ jobs:
       NEO4J_PASSWORD: cortexhub
       DEV_MODE: "true"
       RUN_INTEGRATION: "1"
+      FASTEMBED_CACHE_DIR: /tmp/.fastembed_cache
 
     steps:
       - uses: actions/checkout@v4
@@ -172,6 +174,7 @@ jobs:
       AUTO_CREATE_SCHEMA: "false"
       RUN_E2E: "1"
       E2E_BASE_URL: http://localhost:8000
+      FASTEMBED_CACHE_DIR: /tmp/.fastembed_cache
 
     steps:
       - uses: actions/checkout@v4

@@ -7,9 +7,13 @@ OpenAI model: text-embedding-3-small -> 1536-dim vectors.
 """
 
 import asyncio
+import logging
+from pathlib import Path
 from typing import Any
 
 from api.config import Settings
+
+logger = logging.getLogger(__name__)
 
 
 class EmbeddingService:
@@ -32,9 +36,22 @@ class EmbeddingService:
             loop = asyncio.get_event_loop()
 
             def _load_model() -> "TextEmbedding":
+                cache_dir = Path(self._settings.FASTEMBED_CACHE_DIR)
+                try:
+                    cache_dir.mkdir(parents=True, exist_ok=True)
+                except PermissionError:
+                    fallback = Path("/tmp/.fastembed_cache")
+                    fallback.mkdir(parents=True, exist_ok=True)
+                    logger.warning(
+                        "fastembed.cache_dir_unwritable requested=%s fallback=%s",
+                        cache_dir,
+                        fallback,
+                    )
+                    cache_dir = fallback
+
                 return TextEmbedding(
                     model_name=self._settings.FASTEMBED_MODEL,
-                    cache_dir="/app/.fastembed_cache",
+                    cache_dir=str(cache_dir),
                 )
 
             self._fastembed_model = await loop.run_in_executor(None, _load_model)
