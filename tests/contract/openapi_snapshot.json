@@ -1,0 +1,27 @@
+{
+  "paths": [
+    "/v1/agents",
+    "/v1/agents/{agent_id}",
+    "/v1/audit-log",
+    "/v1/auth/keys",
+    "/v1/auth/keys/{key_id}",
+    "/v1/brain/documents",
+    "/v1/brain/documents/{document_id}",
+    "/v1/brain/jobs/{job_id}",
+    "/v1/brain/proof/generate",
+    "/v1/brain/stats",
+    "/v1/brain/upload",
+    "/v1/graph/traverse",
+    "/v1/graph/update",
+    "/v1/health",
+    "/v1/memory/bulk-store",
+    "/v1/memory/query",
+    "/v1/memory/store",
+    "/v1/memory/{memory_id}",
+    "/v1/projects",
+    "/v1/projects/{project_id}",
+    "/v1/ready",
+    "/v1/summarize",
+    "/v1/usage"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "info": {
+    "name": "CortexHub API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "url": {"raw": "{{base_url}}/v1/health", "host": ["{{base_url}}"], "path": ["v1", "health"]}
+      }
+    },
+    {
+      "name": "Ready",
+      "request": {
+        "method": "GET",
+        "url": {"raw": "{{base_url}}/v1/ready", "host": ["{{base_url}}"], "path": ["v1", "ready"]}
+      }
+    },
+    {
+      "name": "Create API Key",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"name\": \"default\",\n  \"namespace_id\": \"dev-namespace\"\n}"},
+        "url": {"raw": "{{base_url}}/v1/auth/keys", "host": ["{{base_url}}"], "path": ["v1", "auth", "keys"]}
+      }
+    },
+    {
+      "name": "Store Memory",
+      "request": {
+        "method": "POST",
+        "header": [
+          {"key": "Authorization", "value": "Bearer {{api_key}}"},
+          {"key": "Content-Type", "value": "application/json"}
+        ],
+        "body": {"mode": "raw", "raw": "{\n  \"text\": \"Memory example\",\n  \"agent_id\": \"agent-1\",\n  \"project_id\": \"project-1\"\n}"},
+        "url": {"raw": "{{base_url}}/v1/memory/store", "host": ["{{base_url}}"], "path": ["v1", "memory", "store"]}
+      }
+    }
+  ],
+  "variable": [
+    {"key": "base_url", "value": "http://localhost:8000"},
+    {"key": "api_key", "value": ""}
+  ]
+}

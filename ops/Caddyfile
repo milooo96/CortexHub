@@ -1,0 +1,24 @@
+﻿{
+  email {$CADDY_EMAIL}
+}
+
+{$CADDY_DOMAIN} {
+  encode zstd gzip
+
+  @metrics path /metrics
+  handle @metrics {
+    respond 403
+  }
+
+  reverse_proxy api:8000 {
+    header_up X-Forwarded-Proto https
+    header_up X-Forwarded-For {remote_host}
+  }
+
+  header {
+    Strict-Transport-Security "max-age=31536000; includeSubDomains; preload"
+    X-Content-Type-Options "nosniff"
+    X-Frame-Options "DENY"
+    Referrer-Policy "strict-origin-when-cross-origin"
+  }
+}

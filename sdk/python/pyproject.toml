@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "cortexhub-sdk"
+version = "0.1.2"
+description = "Python SDK for CortexHub"
+requires-python = ">=3.11"
+dependencies = [
+  "httpx>=0.27.0",
+  "pydantic>=2.7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2.0",
+  "pytest-asyncio>=0.23.7",
+  "respx>=0.21.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["cortexhub"]

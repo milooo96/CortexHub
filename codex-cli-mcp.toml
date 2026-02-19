@@ -1,0 +1,24 @@
+# CortexHub MCP configuration for Codex CLI
+#
+# Place this file at: ~/.codex/mcp.toml  (or wherever Codex reads MCP configs)
+# Then in ~/.codex/config.yaml add:
+#   mcp_servers:
+#     - path: ~/.codex/mcp.toml
+#
+# Environment variables to set before launching Codex:
+#   CORTEXHUB_API_URL    – CortexHub API base URL (default: http://localhost:8000)
+#   CORTEXHUB_API_KEY    – Bearer token (omit if DEV_MODE=true)
+#   CORTEXHUB_PROJECT_ID – Your default project ID
+#   CORTEXHUB_AGENT_ID   – Your agent name (default: codex)
+
+[[mcpServers]]
+name    = "cortexhub"
+command = "python"
+args    = ["PATH_TO_CORTEXHUB/cortexhub_mcp_server.py"]
+
+# Optional: set these here or via OS environment variables
+[mcpServers.env]
+CORTEXHUB_API_URL    = "http://localhost:8000"
+CORTEXHUB_API_KEY    = ""
+CORTEXHUB_PROJECT_ID = ""
+CORTEXHUB_AGENT_ID   = "codex"
